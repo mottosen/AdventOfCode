@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 curr_dir = Path(".")
-advent_dir = curr_dir / "../AOC24"
+advent_dir = curr_dir / ".."
 
 
 def main(args):

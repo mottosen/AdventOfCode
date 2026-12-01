@@ -1,23 +1,16 @@
 {
-  "packages": ["python@latest"],
+  "packages": ["python@latest", "uv@latest"],
   "env": {
-    "AOC_YEAR": "./python/AOC25",
-    "PIP_REQUIRE_FILE": "./python/AOC25/requirements.txt",
-
-    "PIP_REQUIRE_VIRTUALENV": "true",
-    "VENV_DIR": "./.venv"
+    "AOC_DIR": "$DEVBOX_PROJECT_ROOT/2026",
+    "UV_PROJECT": "$DEVBOX_PROJECT_ROOT/2026",
+    "VENV_DIR": "$DEVBOX_PROJECT_ROOT/2026/.venv",
+    "UV_PYTHON_DOWNLOADS": "never"
   },
   "shell": {
-    "init_hook": [
-      "if [ ! -d \"$VENV_DIR\" ]; then py -m venv \"$VENV_DIR\"; fi",
-      ". $VENV_DIR/bin/activate"
-    ],
+    "init_hook": ["uv sync --quiet", ". $VENV_DIR/bin/activate"],
     "scripts": {
-      "update_pip": [
-        "pip install --upgrade pip",
-        "pip install -r $PIP_REQUIRE_FILE"
-      ],
-      "new_day": ["cd $AOC_YEAR", "python new_day.py"]
+      "uv_sync": ["uv sync --upgrade"],
+      "new_day": ["cd $AOC_DIR", "uv run new_day.py"]
     }
   }
 }

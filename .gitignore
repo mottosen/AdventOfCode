@@ -1,1 +1,4 @@
 *.lock
+!uv.lock
+__pycache__/
+.venv/
