@@ -14,21 +14,23 @@ class Part2:
         for p_len in range(1, b_len + 1):
             p_fail = False
             pattern = list(barcode[:p_len])
-            print(pattern)
 
             # match pattern across barcode windows
             for i in range(0, b_len, p_len):
                 # check pattern matches current window
                 for j, p_ref in enumerate(pattern):
                     try:
+                        # this index can be out of range
                         p_match = barcode[i + j]
 
                         if p_ref == "?":
+                            # update pattern with candidate for ?
                             if p_match == "?":
                                 continue
                             else:
                                 pattern[j] = p_match
                         else:
+                            # fail if we don't match pattern
                             if p_match == "?":
                                 continue
                             elif p_ref != p_match:
@@ -47,10 +49,7 @@ class Part2:
         return pattern_res
 
     def get_day_solution(self):
-        buffered = "".join(self.input_data).replace("\n", "")
-        print(f"barcode: {list(buffered)}")
+        joined = "".join(self.input_data).replace("\n", "")
+        pattern = self._extract_pattern(joined)
 
-        tmp = self._extract_pattern(buffered)
-        print(f"pattern: {tmp}\n")
-
-        return len(tmp)
+        return len(pattern)

@@ -14,21 +14,23 @@ class Part1:
         for p_len in range(1, b_len + 1):
             p_fail = False
             pattern = list(barcode[:p_len])
-            print(pattern)
 
             # match pattern across barcode windows
             for i in range(0, b_len, p_len):
                 # check pattern matches current window
                 for j, p_ref in enumerate(pattern):
                     try:
+                        # this index can be out of range
                         p_match = barcode[i + j]
 
                         if p_ref == "?":
+                            # update pattern with candidate for ?
                             if p_match == "?":
                                 continue
                             else:
                                 pattern[j] = p_match
                         else:
+                            # fail if we don't match pattern
                             if p_match == "?":
                                 continue
                             elif p_ref != p_match:
@@ -50,12 +52,7 @@ class Part1:
         res = 0
 
         for line in self.input_data:
-            buffered = line[:-1]
-            print(f"barcode: {list(buffered)}")
-
-            tmp = self._extract_pattern(buffered)
-            print(f"pattern: {tmp}\n")
-
-            res += len(tmp)
+            pattern = self._extract_pattern(line[:-1])
+            res += len(pattern)
 
         return res
